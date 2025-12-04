@@ -1,0 +1,50 @@
+package util_pkg_DWS;
+
+import java.io.FileInputStream;
+
+import org.apache.poi.ss.usermodel.CellType;
+import org.apache.poi.xssf.usermodel.XSSFCell;
+import org.apache.poi.xssf.usermodel.XSSFWorkbook;
+
+public class Util_Class {
+
+	public static String getCellValue(String xl,String Sheet,int r,int c) {
+		try {
+			FileInputStream FI=new FileInputStream(xl);
+			XSSFWorkbook WB=new XSSFWorkbook(FI);
+			XSSFCell cell=WB.getSheet(Sheet).getRow(r).getCell(c);
+			if(cell.getCellType()==CellType.STRING) {
+				return cell.getStringCellValue();
+			}
+			else {
+				return cell.getRawValue();
+			}
+		}
+		catch(Exception e) {
+			return"";
+		}
+	}
+	public static int getRowCount(String xl,String Sheet) {
+		try {
+			FileInputStream FI=new FileInputStream(xl);
+			XSSFWorkbook WB=new XSSFWorkbook(FI);
+			return WB.getSheet(Sheet).getLastRowNum();			
+		}
+		catch(Exception e) {
+			return 0;
+		}
+	}
+	public static int getCellCount(String xl,String Sheet,int r) {
+		try {
+			FileInputStream FI=new FileInputStream(xl);
+			XSSFWorkbook WB=new XSSFWorkbook(FI);
+			return WB.getSheet(Sheet).getRow(r).getLastCellNum();
+		}
+		catch(Exception e) {
+			return 0;
+		}
+	}
+
+}
+
+
